@@ -1,0 +1,454 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>德州扒鸡游戏大厅</title>
+<style>
+*{box-sizing:border-box}body{--ink:#192044;--paper:#fffdf7;background-color:#f5f2e8;background-image:radial-gradient(#19204419 1px,transparent 1px);background-size:17px 17px;color:var(--ink);margin:0;font:16px/1.6 "PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:514px;margin:auto;padding: max(20px,env(safe-area-inset-top)) 19px 32px}
+button,.box{font:inherit;font-weight:800;color:inherit;background:var(--paper);border:2.5px solid;border-radius:19px;padding:12px;box-shadow:0 4px var(--ink);width:100%;margin:7px 0;overflow-wrap:anywhere}
+button{cursor:pointer;touch-action:manipulation;transition:transform .1s}button:active{transform:translateY(3px);box-shadow:none}
+header,.row,.ticket{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin:6px 0 17px}h1,h2,p{margin:0}h1{font-size:clamp(23px,8vw,38px);letter-spacing:-1px;line-height:1.3;font-weight:950}b{font-weight:900}small{font-size:13px;font-weight:600;display:block}
+.logo{display:inline-block;background:#192044;color:#ffdf59;padding:1px 9px;transform:rotate(-4deg);margin:0 0 9px;font-size:14px;border-radius:6px}
+.art{display:block;width:80px;height:80px;background:center/contain no-repeat;flex:none;transform:rotate(-7deg)}
+.dice{border:0;box-shadow:none;background:none;width:auto;padding:0;font-size:13px;white-space:nowrap}.dice i{width:49px;height:49px;transform:rotate(13deg);margin:auto}
+.ticket{text-align:left;background:var(--tone);padding:8px 16px 8px 9px;min-height:clamp(78px,10svh,110px);margin:0 0 12px;font-size:21px}
+.ticket span{flex:1}.ticket:after{content:'›';font: bold 29px/1 Arial;border-left:2px dashed #19204460;padding:10px 0 10px 13px}
+.box{padding:21px;margin:18px 0;font-weight:500}.box p+p{margin-top:10px}.center{text-align:center}.center i{margin:auto}
+.tint,.on{background:var(--tone)}.primary{background:var(--ink);color:white;border-color:var(--ink);box-shadow:0 4px #85869a}
+.mini{width:auto;min-width:46px;padding:7px 12px;border-radius:14px}
+h2{font-size:23px}.big{font-size:clamp(30px,9vw,46px);font-weight:900;line-height:1.27;margin:20px 0}
+.clock{font:bold 36px monospace}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 9px}
+hr{border:none;border-top:2px dashed #19204455;margin:17px 0}
+@media(max-width:360px){.ticket{font-size:18px;gap:6px;padding-right:10px}.art{width:60px;height:60px}small{font-size:12px}}
+.a0{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZyBzdHJva2U9IiMxOTIwNDQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTcgNzdWNDJMMTIgMTYgMzggMjhRNTEgMjQgNjIgMjdMODMgMTQgODAgNDNWNzdRNTEgOTEgMTcgNzdaIiBmaWxsPSIjMTkyMDQ0Ii8+PHBhdGggZD0iTTI0IDQxUTUxIDM3IDc0IDQxUTc2IDY1IDQ5IDU3UTIyIDY1IDI0IDQxIiBmaWxsPSIjZmZmZGY3Ii8+PGNpcmNsZSBjeD0iMzgiIGN5PSI0OSIgcj0iNCIgZmlsbD0iIzE5MjA0NCIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNDkiIHI9IjQiIGZpbGw9IiMxOTIwNDQiLz48cGF0aCBzdHJva2U9IndoaXRlIiBkPSJNNDQgNjhxNiA2IDExIDAiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNNzAgNjlMODggNjIgNzUgNzlaIiBmaWxsPSIjZmZkZjU5Ii8+PC9nPjwvc3ZnPg==)}
+.a1{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZyBzdHJva2U9IiMxOTIwNDQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMjQgODBMMTIgMjYgNTggMTYgNzEgNzBaIiBmaWxsPSIjYmNhNmZmIi8+PHBhdGggZD0iTTI5IDE4TDgwIDI3IDcwIDg1IDE5IDc2WiIgZmlsbD0iI2ZmZmRmNyIvPjxwYXRoIGQ9Ik00MyA0MUM0NSAyNCA3MiAzOSA1NiA0OUw1MCA1NCIgZmlsbD0ibm9uZSIvPjxjaXJjbGUgY3g9IjQ4IiBjeT0iNjMiIHI9IjIiIGZpbGw9IiMxOTIwNDQiLz48Y2lyY2xlIGN4PSI2OSIgY3k9IjYyIiByPSIxNSIgZmlsbD0iIzY2ZGZiZCIvPjxwYXRoIGQ9Ik04MCA3M0w5MCA4NSIgZmlsbD0ibm9uZSIvPjxjaXJjbGUgY3g9IjYzIiBjeT0iNjAiIHI9IjEiIGZpbGw9IiMxOTIwNDQiLz48Y2lyY2xlIGN4PSI3NCIgY3k9IjYyIiByPSIxIiBmaWxsPSIjMTkyMDQ0Ii8+PC9nPjwvc3ZnPg==)}
+.a2{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZyBzdHJva2U9IiMxOTIwNDQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48Y2lyY2xlIGN4PSI0MyIgY3k9IjU0IiByPSIzNCIgZmlsbD0iIzE5MjA0NCIvPjxjaXJjbGUgY3g9IjQzIiBjeT0iNTQiIHI9IjIxIiBmaWxsPSIjYmNhNmZmIi8+PGNpcmNsZSBjeD0iMzQiIGN5PSI1MCIgcj0iMiIgZmlsbD0iIzE5MjA0NCIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjIiIGZpbGw9IiMxOTIwNDQiLz48cGF0aCBkPSJNMzcgNTlRNDMgNjYgNDkgNTkiIGZpbGw9Im5vbmUiLz48cGF0aCBkPSJNNTkgMzZWMTRMODYgOVYzM1E4NiA0NCA3NCA0MVE2NSAzMyA3OSAyOVYyMEw2NiAyM1YzOFE2MSA1MSA1MSA0M1E0NyAzNiA1OSAzNiIgZmlsbD0iI2ZmZGY1OSIvPjwvZz48L3N2Zz4=)}
+.a3{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZyBzdHJva2U9IiMxOTIwNDQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTcgNzhMNDYgMzUgNjcgNTMgMjggODhaIiBmaWxsPSIjNjZkZmJkIi8+PGNpcmNsZSBjeD0iNjMiIGN5PSIzNiIgcj0iMjUiIGZpbGw9IiNmZmZkZjciLz48cGF0aCBkPSJNNDQgMjBMODAgNTRNNDkgMzZsMSAyTTU4IDQ0bDEgMk0zMSA2OGw1IC02TTEzIDQxaDEwTTE5IDIxbDkgOE03MCA3Mmw0IDEwTTgwIDY1bDkgNSIgZmlsbD0ibm9uZSIvPjwvZz48L3N2Zz4=)}
+.a4{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZyBzdHJva2U9IiMxOTIwNDQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTQgNDZDMTAgNCA5MCA0IDg4IDQ2UTg4IDc4IDQ3IDc1TDIzIDg4IDI1IDY4UTE0IDYyIDE0IDQ2WiIgZmlsbD0iI2ZmZGY1OSIvPjxjaXJjbGUgY3g9IjQzIiBjeT0iNDgiIHI9IjMiIGZpbGw9IiMxOTIwNDQiLz48Y2lyY2xlIGN4PSI2MSIgY3k9IjQ4IiByPSIzIiBmaWxsPSIjMTkyMDQ0Ii8+PHBhdGggZD0iTTQ3IDU2UTUxIDYzIDU4IDU2TTMzIDMzbDggLTNNNjEgMzBsOCA0IiBmaWxsPSJub25lIi8+PC9nPjwvc3ZnPg==)}
+.a5{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZyBzdHJva2U9IiMxOTIwNDQiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMTMgMjFRMTMgMTMgMjEgMTNINzlRODcgMTMgODcgMjFWNzlRODcgODcgNzkgODdIMjFRMTMgODcgMTMgNzlaIiBmaWxsPSIjZmZmZGY3Ii8+PGNpcmNsZSBjeD0iMzAiIGN5PSIzMCIgcj0iNSIgZmlsbD0iIzE5MjA0NCIvPjxjaXJjbGUgY3g9IjMwIiBjeT0iNzAiIHI9IjUiIGZpbGw9IiMxOTIwNDQiLz48Y2lyY2xlIGN4PSI3MCIgY3k9IjMwIiByPSI1IiBmaWxsPSIjMTkyMDQ0Ii8+PGNpcmNsZSBjeD0iNzAiIGN5PSI3MCIgcj0iNSIgZmlsbD0iIzE5MjA0NCIvPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjYiIGZpbGw9IiNmZjc3NTciLz48L2c+PC9zdmc+)}.ticket .art{width:clamp(56px,8svh,80px);height:clamp(56px,8svh,80px)}
+</style><main id="app"></main><script>
+const app=document.querySelector('main'),names=['笨蛋杀手','卧底猜词 / 数字','A 歌 B 调','情景 KTV','英文描述猜词','我画我猜','你比划我猜'],tips=['对暗号，找老板','谁在偷偷带你猜？','两队对唱，队友猜歌','听歌配对，找出白板','两队轮流，用英语讲','听词作画，轮流猜词','只能比划，队友来猜'],colors=['#ff875e','#66dfbd','#bca6ff','#ffdf59','#91cfff','#ffacca','#aff08b']
+const list=s=>s.split(' '),songs=list('晴天 稻香 七里香 告白气球 简单爱 青花瓷 听妈妈的话 夜曲 小幸运 勇气 宁夏 暖暖 遇见 后来 红豆 十年 好久不见 孤勇者 童话 小情歌 突然好想你 倔强 温柔 朋友 童年 隐形的翅膀 泡沫 演员 爱你 睫毛弯弯 说爱你 日不落 倒带 最炫民族风 荷塘月色 月亮代表我的心 甜蜜蜜 大海 春天里 爱情转移'),
+scenePairs=[["在机场等异地恋的对象出来，手里的花都快捏坏了", "终于等到你、漂洋过海来看你", "在机场送异地恋的对象离开，手还举着舍不得放下", "祝你一路顺风、一千个伤心的理由", "想见你想见你想见你"], ["毕业合照时，你悄悄站到了暗恋的人旁边", "同桌的你、可爱女人", "毕业合照时，你发现暗恋的人正悄悄往别人身边挪", "成全、他不爱我", "小幸运"], ["深夜给前任打电话，响了一声你就挂了", "突然好想你、可惜没如果", "深夜前任打来电话，你盯着屏幕等它自己挂断", "说散就散、我不难过", "好久不见"], ["雨下大了，你把伞往喜欢的人那边偏了偏", "暖暖、简单爱", "雨下大了，你看见喜欢的人撑伞送别人回家", "一直很安静、我爱的人", "下雨天"], ["终于下班了，电梯门一开就是来接你的人", "甜甜的、就是爱你", "终于下班了，电梯门一开就是抱着电脑来找你的老板", "我真的受伤了、让我欢喜让我忧", "终于等到你"], ["婚礼上，你看着自己最好的朋友走向幸福，笑着鼓掌", "给你们、今天你要嫁给我", "婚礼上，你看着自己最爱的人走向别人，笑着鼓掌", "嘉宾、成全", "婚礼的祝福"], ["凌晨两点，你饿得睡不着，偷偷给自己点了份炸鸡", "饿狼传说、快乐崇拜", "凌晨两点，你饿得睡不着，决定把外卖软件删掉", "忍者、倔强", "我好想你"], ["你去看演唱会，偶像在人群里指着你唱了一句", "爱你、心跳", "你去看演唱会，发现偶像指的是你身后的观众", "原来你什么都不想要、我不配", "就是喜欢你"], ["在老家的饭桌上，爸妈一直往你碗里夹菜", "听妈妈的话、常回家看看", "在老家的饭桌上，爸妈一直问你什么时候有对象", "单身情歌、我很丑可是我很温柔", "相亲相爱一家人"], ["你家猫第一次主动钻进你怀里睡着了", "暖暖、甜蜜蜜", "你家猫第一次主动钻进来做客的朋友怀里睡着了", "偏爱、他一定很爱你", "学猫叫"], ["朋友说好陪你跨年，倒数时偷偷牵了你的手", "有点甜、恋爱ing", "朋友说好陪你跨年，倒数时偷偷牵了别人的手", "可惜不是你、我不配", "倒数"], ["堵车两小时，终于赶在高铁关门前冲上了车", "奔跑、逆战", "堵车两小时，冲上站台时只看到了高铁的尾灯", "迟到、可惜没如果", "时间都去哪儿了"], ["你在海边等日出，身边的人靠着你睡着了", "甜蜜蜜、简单爱", "你在海边等日出，约好一起看的人到天亮也没来", "约定、我等到花儿也谢了", "听海"], ["发工资那天，你第一次给自己买了心仪很久的包", "终于等到你、爱不释手", "发工资那天，你还完信用卡就只剩下了一个空钱包", "一无所有、算你狠", "我赚钱了"], ["你在聚会上唱情歌，暗恋的人拿起另一支麦跟你合唱", "小酒窝、屋顶", "你在聚会上唱情歌，暗恋的人低头给对象发语音", "他不懂、痴心绝对", "情非得已"], ["凌晨三点，你躺在床上兴奋得睡不着，明天要去旅行", "旅行的意义、私奔到月球", "凌晨三点，你躺在床上紧张得睡不着，明天要去答辩", "忐忑、隐形的翅膀", "失眠飞行"], ["搬家翻出旧校服，你发现口袋里有封没送出去的情书", "开不了口、不能说的秘密", "搬家翻出旧校服，你发现口袋里有封当年没看到的情书", "原来你也在这里、后来", "那些年"], ["离职那天，你在公司门口开心地把工牌扔上天", "自由飞翔、海阔天空", "离职那天，你在公司门口抱着最好的同事哭了", "朋友、再见", "明天会更好"]],
+words=list('火锅 熊猫 电影院 口红 充电宝 打喷嚏 冰箱 拖鞋 恐龙 朋友圈 闹钟 电梯 咖啡 加班 牙刷 气球 围巾 斑马 奶茶 耳机 眼镜 猫头鹰 过山车 生日蛋糕 章鱼 筷子 饺子 西瓜 太阳 雪人 口罩 香水 蚊子 键盘 企鹅 赛车 直升机 水母 马桶 枕头 牙膏 地铁 彩虹 空调 购物车 蜘蛛侠 吉他 酒店 斧头 火山 沙发 快递 雨伞 稻草人 钢琴 冰淇淋 失眠 影子 榴莲 洋葱 魔术师 自行车 机器人 婚礼 公主 圣诞老人 理发师 侦探 游泳 拍照 跳舞 迟到 迷路 减肥 做梦 排队 鼓掌 爬山 摔跤 钓鱼'),
+pairs=list('奶茶/咖啡 火锅/麻辣烫 微信/QQ 西瓜/哈密瓜 枕头/抱枕 口红/唇膏 飞机/高铁 地铁/公交车 电影院/剧院 晴天/阴天 手机/平板 洗发水/沐浴露 水饺/馄饨 可乐/雪碧 酸奶/牛奶 玫瑰/月季 玉米/爆米花 草莓/樱桃 东方明珠/广州塔 加班/熬夜 熊猫/北极熊 炸鸡/烤鸡 牙签/牙线 唱歌/哼歌 烧烤/铁板烧 皮鞋/运动鞋 气球/泡泡 雪糕/冰块 外卖/快递 太阳/月亮'),
+moves=list('双手托腮 用手指轻敲桌面两下 摸摸耳垂 双手比心 单手比耶 用手扇扇风 拍两下自己的肩膀 摸摸下巴 假装看手表 双手合十 在胸前交叉双臂 竖起大拇指 两手搓一搓 单手敬礼 摆手打招呼 轻拍膝盖两下 用手捂住嘴 把手放在耳边假装接电话 双手举过头伸懒腰 用手比个望远镜 手指在空中画圈 双手握拳做加油状 食指放在嘴前做嘘的手势 双手在头顶比猫耳朵')
+let moveBag=[],previousMove=''
+function randomMove(){
+if(!moveBag.length){
+moveBag=shuffle(moves)
+if(moveBag[0]===previousMove)moveBag.push(moveBag.shift())
+}
+previousMove=moveBag.shift()
+return previousMove
+}
+const roster=['涂比','发糕','小金毛','Kris','vb','费比']
+let players=roster.slice(),scores,shooter,victim,missions,stage
+const challenges=[
+['旅行打包','每人加一件行李，先按顺序复述前面所有人的物品。忘了可以互相提醒。'],
+['故事接龙','从「门铃响了」开始，每人接一句，最后一人负责圆回来。'],
+['默契报数','不约定顺序，每人报一次数，从 1 数到总人数。撞声就重新来。'],
+['聚会菜单','每人提一道不同的菜，合力凑齐凉菜、热菜和甜点。'],
+['无声排队','不说话，只用手势，按生日月份从小到大排好。'],
+['表情包接力','每个人模仿上一位的表情，再做一个新表情，传满一圈。'],
+['夸夸接龙','每个人夸右边的人一句，不能重复前面用过的形容词。'],
+['电影之夜','每人用动作演一个电影名，其他人一起猜。猜不到可以给提示。'],
+['倒着说','每人给下一位出一个三字词，让对方倒着念，转满一圈。'],
+
+['猫咪取名会','每人给家里的猫起一个新外号，说出理由。外号不能重复。'],
+['猫咪采访间','每人轮流扮演猫，用猫的口吻回答左手边的人提的一个问题。']]
+const timedTeams=()=>g===4||g===6
+const mimeTypes=["全部混合", "动物", "日常", "成语", "小剧场", "电影", "电视剧", "动画片", "经典角色", "综艺热梗", "职业", "运动", "吃喝", "家用物件", "社交热梗", "童话寓言", "出门在外", "聚会现场", "影视混合", "现发＋喜人", "现在就出发", "喜人奇妙夜", "大侦探"]
+let mimeMode=0
+const mimeBanks=[null,
+list('长颈鹿 大猩猩 企鹅 孔雀 螃蟹 袋鼠 啄木鸟 大象 金鱼 蛇 小兔子 乌龟 大熊猫 猫头鹰 霸王龙 苍蝇 猴子 树懒 火烈鸟 蝴蝶 海豹 青蛙 鳄鱼 蜗牛 刺猬 公鸡 蚊子 鸵鸟 小狗 章鱼'),
+list('挤牙膏 吹头发 削苹果 穿针引线 贴面膜 挤地铁 弹钢琴 跳绳 打羽毛球 拍蚊子 包饺子 钓鱼 开香槟 煎鸡蛋 滑雪 打喷嚏 戴隐形眼镜 吹气球 换灯泡 扫地机器人 骑马 刷门禁 熨衣服 做美甲 拉小提琴 打保龄球 剪刘海 拆快递 倒车入库 跳广场舞'),
+list('掩耳盗铃 画蛇添足 对牛弹琴 守株待兔 鸡飞狗跳 狼吞虎咽 一箭双雕 手舞足蹈 东张西望 火上浇油 盲人摸象 井底之蛙 刻舟求剑 拔苗助长 走马观花 抓耳挠腮 捶胸顿足 闻鸡起舞 指手画脚 一手遮天 目瞪口呆 抱头鼠窜 鸦雀无声 眉飞色舞 昂首挺胸 捧腹大笑 闭目养神 咬牙切齿 左拥右抱 望梅止渴'),
+list('吃火锅烫到舌头 上班摸鱼被发现 洗澡洗到一半停水了 自拍时手机砸脸 躺在床上找手机 猫踩在键盘上 赶电梯差一步 体重秤上偷偷踮脚 半夜偷吃被抓包 走路撞上玻璃门 打游戏突然断网 被猫抢走枕头 坐过山车假装淡定 风把雨伞吹翻了 耳机线缠成一团 闹钟响了继续睡 奶茶吸不上珍珠 吃到一颗酸柠檬 唱歌时突然破音 想打喷嚏打不出来 拍照时偷偷收腹 被子被抢走了 手机只剩一格电 开会时打瞌睡 穿错鞋出门 在厕所发现没纸 刚坐下就被叫起来 一口吃到芥末 想摸猫却被嫌弃 拍集体照时眨眼'),
+list('泰坦尼克号 功夫 少林足球 大话西游 卧虎藏龙 流浪地球 战狼 唐人街探案 疯狂的石头 你好，李焕英 西虹市首富 举起手来 满江红 让子弹飞 食神 这个杀手不太冷 阿甘正传 金刚 侏罗纪公园 大白鲨 速度与激情 变形金刚 寻龙诀 独行月球 博物馆奇妙夜 小鬼当家 剪刀手爱德华 碟中谍 加勒比海盗 火星救援'),
+list('西游记 还珠格格 甄嬛传 武林外传 家有儿女 爱情公寓 狂飙 庆余年 开端 盗墓笔记 神雕侠侣 射雕英雄传 天龙八部 倚天屠龙记 笑傲江湖 新白娘子传奇 仙剑奇侠传 水浒传 三国演义 红楼梦 包青天 亮剑 大长今 来自星星的你 鱿鱼游戏 请回答1988 流星花园 放羊的星星 我的野蛮奶奶 莲花楼'),
+list('猫和老鼠 喜羊羊与灰太狼 熊出没 黑猫警长 葫芦兄弟 大闹天宫 哪吒闹海 大头儿子和小头爸爸 蜡笔小新 名侦探柯南 灌篮高手 海贼王 火影忍者 美少女战士 龙猫 千与千寻 哈尔的移动城堡 悬崖上的金鱼姬 冰雪奇缘 疯狂动物城 狮子王 海底总动员 功夫熊猫 飞屋环游记 寻梦环游记 玩具总动员 赛车总动员 小猪佩奇 汪汪队立大功 海绵宝宝'),
+list('孙悟空 猪八戒 唐僧 沙和尚 哪吒 二郎神 铁扇公主 白骨精 牛魔王 小燕子 容嬷嬷 华妃 东方不败 小龙女 关羽 诸葛亮 武松 林黛玉 济公 白娘子 哈利波特 蜘蛛侠 钢铁侠 蝙蝠侠 绿巨人 美国队长 奥特曼 皮卡丘 哆啦A梦 皮诺曹'),
+list('你过来呀 你是我的神 画地为牢 蔡徐坤打篮球 我不要你觉得，我要我觉得 给你台阶下 撕名牌'),
+list('消防员 牙医 理发师 厨师 交警 指挥家 芭蕾舞演员 飞行员 空姐 摄影师 建筑工人 快递员 外卖骑手 服务员 保安 清洁工 体操教练 裁判 魔术师 兽医 幼儿园老师 按摩师 美妆博主 新闻主播 乐队鼓手 调酒师 出租车司机 雕刻家 画家 宇航员'),
+list('乒乓球 举重 花样滑冰 跳水 跳高 跳远 撑杆跳 马拉松 跨栏 百米冲刺 扔铅球 射箭 击剑 拳击 跆拳道 相扑 摔跤 冰壶 蛙泳 蝶泳 仰泳 皮划艇 冲浪 攀岩 高尔夫球 棒球 台球 排球 罚点球 扣篮'),
+list('珍珠奶茶 棉花糖 烤鸭 麻辣小龙虾 冰糖葫芦 臭豆腐 螺蛳粉 榴莲 西瓜 爆米花 拉面 火锅 寿司 甜甜圈 生日蛋糕 可乐 冰淇淋 汉堡包 煎饼果子 蟹黄汤包 羊肉串 甘蔗 椰子 菠萝披萨 棒棒糖 口香糖 玉米棒 葵花籽 扇贝 烤红薯'),
+list('电风扇 吹风机 烤面包机 电动牙刷 吸尘器 遥控器 洗衣机 微波炉 智能马桶 体重秤 不倒翁 衣架 电蚊拍 打气筒 胶带 剪刀 订书机 手电筒 衣夹 雨伞 折叠椅 指甲剪 望远镜 放大镜 温度计 晾衣杆 针线盒 热水袋 卷尺 门铃'),
+list('显眼包 吃瓜群众 低头族 表情管理失败 社恐发作 摸鱼 划水 躺平 内卷 破防 石化 翻白眼 一键三连 疯狂打赏 直播带货 原地去世 两眼一黑 笑出腹肌 当场裂开 双击点赞 戏精上身 在线求饶 比心 萌混过关 五体投地 尴尬到脚趾抠地 抱大腿 头顶问号 假装听懂 反复横跳'),
+list('龟兔赛跑 狐假虎威 亡羊补牢 夸父追日 后羿射日 嫦娥奔月 女娲补天 精卫填海 愚公移山 牛郎织女 三只小猪 白雪公主 灰姑娘 睡美人 小红帽 美人鱼 丑小鸭 皇帝的新装 卖火柴的小女孩 豌豆公主 拇指姑娘 阿拉丁神灯 狼来了 乌鸦喝水 猴子捞月 小猫钓鱼 小马过河 神笔马良 曹冲称象 孔融让梨'),
+list('过安检 托运行李 拦出租车 骑共享单车 晕车 找停车位 拉行李箱 挤公交 给游客拍照 过旋转门 过山车 跳伞 蹦极 潜水 沙滩排球 堆雪人 打雪仗 露营搭帐篷 划船 放风筝 坐摩天轮 坐缆车 泡温泉 捡贝壳 赶飞机 爬山 骑骆驼 看极光 在海边涂防晒 机场举牌接人'),
+list('抢红包 生日许愿 切蛋糕 递麦克风 对口型唱歌 五音不全 唱到一半忘词 石头剪刀布 吃瓜吐籽 摇骰子 搓麻将 吹蜡烛 叠叠乐 拼图 洗牌 用筷子抢最后一块肉 碰杯时洒了一身 拔河 剥瓜子 打翻奶茶 蹭别人的自拍 用手扇烤串 跳舞踩到脚 切西瓜切歪了 合照时被挡住 甩拍立得照片 找不到自己的鞋 假装喝醉 趴在桌上睡着了 散场后洗碗')]
+const showA=list('20块钱吃盖饭 这大自然 魏老师坐 大将军斗舞'),showB=list('够我一步登天的了 大锤八十 猛虎猛虎咔咔咔 技能五子棋'),detective=list('那是另外的价钱 芳心纵火犯 盛世美颜 狗头侦探 皮笑肉不笑')
+mimeBanks[9]=[...showA,...showB,...detective,...mimeBanks[9]]
+mimeBanks[0]=mimeBanks.slice(1).flat()
+mimeBanks.push(mimeBanks.slice(5,9).flat())
+const mimeCategory=new Map()
+for(let j=1;j<=17;j++)for(let w of mimeBanks[j])mimeCategory.set(w,mimeTypes[j])
+mimeBanks.push([...showA,...showB],showA,showB,detective)
+for(let j of [20,21,22])for(let w of mimeBanks[j])mimeCategory.set(w,mimeTypes[j])
+function mimeOptions(){
+const option=i=>btn(mimeTypes[i],'mime'+i,mimeMode===i?'on':'')
+return '<b>比划题库</b>'+row(option(0)+option(18))+row(option(9)+option(19))+row(option(20)+option(21)+option(22))+'<small class="center">已选'+mimeTypes[mimeMode]+' · '+mimeBanks[mimeMode].length+' 题</small><details><summary style="cursor:pointer;padding:12px 0;font-weight:bold">更多单项题库</summary><div class="grid">'+mimeTypes.slice(1,18).map((_,i)=>i===8?'':option(i+1)).join('')+'</div></details>'
+}
+const varietyHints={"20块钱吃盖饭": ["豪气地一拍桌，掏出两张十块，低头猛扒饭。", "取二十吃盖饭、白敬亭吃盖饭"], "这大自然": ["深吸一口气，陶醉地朝远处张开双臂。", "感叹大自然"], "魏老师坐": ["原本气势汹汹，一扭头马上弯腰请人入座。", "请魏大勋坐、魏老师请坐"], "够我一步登天的了": ["夸张地迈一大步，抬手直指天上。", "一步登天、邓帅登天"], "大锤八十": ["双手抡起大锤砸墙，伸手比个八收钱。", "小锤四十、八十"], "猛虎猛虎咔咔咔": ["双手变虎爪，再朝前连抓三下。", "猛虎咔咔咔、猛虎帮"], "那是另外的价钱": ["先摆手拒绝，再搓搓手指，示意得加钱。", "另外的价钱、得加钱"], "芳心纵火犯": ["双手比心，再从心形中间伸出手指，模仿火苗。", "芳心纵火、在心里放火"], "盛世美颜": ["双手托脸，照镜子，被自己美到晕倒。", "盛世美颜、美到窒息"], "你过来呀": ["伸出一根手指，冲对面勾两下", "沈腾招手"], "你是我的神": ["双手高高捧起，仰头崇拜地看着队友", "拜大神"], "画地为牢": ["在脚边画个圈，想走出去又被无形的墙挡住。", "我画地为牢啊、把自己困在圈里"], "蔡徐坤打篮球": ["原地运球，再侧身抖肩", "运球抖肩"], "我不要你觉得，我要我觉得": ["先指对方摇头，再得意地指自己", "黄晓明、我说了算"], "给你台阶下": ["双手一高一低，手指沿着台阶往下走", "下台阶"], "撕名牌": ["转身护住后背，再伸手一撕", "撕背上的牌子"], "狗头侦探": ["双手在头边比出狗耳朵，再举起放大镜找线索。", "狗头侦探、狗狗侦探"], "皮笑肉不笑": ["用手指把嘴角往上推，眼睛一直冷冷看着对方。", "假笑、笑得很僵"], "大将军斗舞": ["先威风地拔剑，下一秒扭起腰来向对面下战书。", "王安宇大将军、将军跳舞"], "技能五子棋": ["比个五，假装落一颗棋子，突然发功把整盘棋吹飞。", "五子棋开大、五子棋放技能"]}
+const lastMime={}
+function mimeCard(){
+const pool=mimeBanks[mimeMode],key='mime'+mimeMode
+if(!deck[key]?.length){deck[key]=shuffle(pool);if(deck[key][pool.length-1]===lastMime[key])deck[key].unshift(deck[key].pop())}
+let word=deck[key].pop();lastMime[key]=word
+const hint=varietyHints[word]
+if(hint)return '<small>'+mimeCategory.get(word)+' · 只用动作和表情</small>'+big(word)+'<p>'+hint[0]+'</p><hr><small>也算对 · '+hint[1]+'</small>'
+return '<small>'+mimeCategory.get(word)+' · 只用动作和表情</small>'+big(word)+'<small>'+word.replace(/[，。、！？]/g,'').length+' 个字</small>'
+}
+const minimum=()=>[5,4,4,4,4,2,4][g]
+const goal=()=>2
+function lineup(){
+let ready=players.length===n,h=Math.floor(n/2)
+return row('<b>玩家人数</b>'+btn('−','less','mini')+'<b>'+n+' 人</b>'+btn('＋','more','mini'))+
+'<b>选择玩家 · 已选 '+players.length+' / '+n+'</b><small>勾选参加的人，开局随机分组或排顺序</small><div class="grid">'+roster.map((x,i)=>btn(x,'person'+i,players.includes(x)?'on':'')).join('')+'</div>'+
+(ready?(g===1?box('随机分组 · 回答组 '+h+' 人，提问组 '+(n-h)+' 人'):g===2?box('随机分队 · '+h+' 对 '+(n-h)+'，每队唱 '+(n-h)+' 题。'+(n===5?'两人队随机一人多唱一次。':'')):g===3?box((n-2)/2+' 对相同场景 · 2 人白板'):g===5?box('大家一起作画，随机决定答题顺序。'):timedTeams()?box('随机分队 · '+h+' 对 '+(n-h)+'，每队上场 '+(n-h)+' 轮。'+(n===5?'两人队随机一人多上场一轮。':'')):'')+go(g<2||g===3?'开始发牌':'开始游戏','start'):'<p class="center">请再选 '+(n-players.length)+' 人</p>')
+}
+let target,manual,turn,left,picked,result
+let g,n=6,num=false,sec=60,deck={},cards,idx,alive,spy,answer,askers,responders,boss,killer,move,hits,shots,round,end,score,skip,task,screen,locked=0
+const rand=k=>Math.floor(Math.random()*k),shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function draw(a){let k=a[0];if(!deck[k]?.length)deck[k]=shuffle(a);return deck[k].pop()}
+const art=i=>i>=5?'<i class="art" style="font-size:49px;text-align:center">'+(i===5?'🎨':'🤹')+'</i>':'<i class="art a'+i+'"></i>',btn=(label,action,cls='')=>'<button class="'+cls+'" data-do="'+action+'">'+label+'</button>',go=(label,action)=>btn(label,action,'primary'),box=(s,c='')=>'<div class="box '+c+'">'+s+'</div>',big=s=>'<div class="big">'+s+'</div>',row=s=>'<div class="row">'+s+'</div>',seat=i=>players[i-1]
+function show(s){app.innerHTML=s;window.scrollTo(0,0)}
+function home(){phase='';quiet();end=0;g=-1;show('<header><div><b class="logo">今晚玩什么？</b><h1>德州扒鸡游戏大厅</h1></div>'+btn('<i class="art a5"></i>随机选','random','dice')+'</header>'+names.map((x,i)=>'<button class="ticket" style="--tone:'+colors[i]+'" data-do="pick'+i+'">'+art(i)+'<span>'+x+'<small>'+tips[i]+' · '+[5,4,4,4,4,2,4][i]+' 人起</small></span></button>').join(''))}
+function page(s){app.style.setProperty('--tone',colors[g]);show('<header>'+btn('‹ 大厅','exit','mini')+'<h2>'+names[g]+'</h2></header>'+s)}
+function setup(){
+end=0;screen='setup';if(n<minimum()||g===3&&n===5){n=minimum();players=[]}
+let rules=[
+['老板和杀手靠同一个动作互认。只有老板知道首个目标，怎么传信由你们决定。','喊「某某，走你！」后，选开枪人和目标，大家核对后确认。假枪不扣子弹，真杀手打中老板立即结束。','命中后目标出局，剩下的人都选人，只有老板的选择生效。空枪后系统重抽，大家轮流看卡。传手机时暂停计时。','全员边玩边完成 3 个合作任务，解锁一次指认老板的机会，指错就输。','<b>5 分钟 · 3 枪中 2，老板和杀手胜</b><br>打中老板、空两枪或超时，好人胜。'],
+['回答组一起看答案，提问组每人单独看牌。只有一名卧底知道答案，要暗中引导队友猜中。','自由提问，回答组可以直接回答。每问一次扣一次，猜中或放弃后揭晓答案和卧底。'],
+['表演者独自看题，把 A 歌的词套进 B 歌的曲调里清唱。','随机分两队，交替派人清唱。本队队友猜中两首歌名得 1 分。不限时，可以换歌，放弃本题不得分。'],
+['每两人拿到同一个场景，另有两人是白板。六人局的两个场景很像，留心歌里的细节。大家依次清唱，场景玩家唱应景的歌，白板听其他人唱再想办法混进去。','全员唱完后共同讨论，选出两名白板，再把其余人按场景配对。全部正确就获胜。'],
+['红蓝两队轮流上场，每轮换一人看题，用英语描述，本队其他人用中文猜。时间到或提前结算后换队。','不能拼写、比动作或逐字翻译。猜中一个得 1 分，短语和句子意思接近就算对。全队累计得分高的获胜。'],
+['每人准备纸笔，画 20 个格子并标上 1～20。手机连续读词，不报序号，大家在对应格里画图，不能写字。','按随机顺序轮流看自己的画猜词。答错或不知道，下一人接着猜同一格。答对得 1 分，全员都没答对则不计分。下一格从下一人开始。'],
+['随机分成红蓝两队，轮流上场。每轮一人看题比划，本队其他人猜。每次换队都换人比划。','综艺题猜出动作或梗就算对，不必说全人名。只能用动作和表情，可以比字数，不能说话、对口型或写字。猜对一题得 1 分，跳过不扣分。','时间到或提前结算后换队。两队轮数相同，累计得分高的队伍获胜。']
+][g]
+page(box('<div class="center">'+art(g)+'</div>'+rules.map(t=>'<p>'+t+'</p>').join(''),'tint')+(g===1?row(btn('猜词','word',num?'':'on')+btn('猜数字','num',num?'on':'')):'')+(g===5?'<b>每个词的作画时间</b>'+row([3,5,10,15,0].map(x=>btn(x?x+' 秒':'手动','pace'+x,x===pace?'on':'')).join(''))+btn('试听普通话','试听')+'<small id="voice">请开启媒体音量，保持屏幕亮起。若听不到，试试系统浏览器。</small>':g===1?'<b>每轮提问上限</b>'+row([5,10,15,20].map(x=>btn(x+' 次','limit'+x,x===limit?'on':'')).join('')):!timedTeams()?'':(g===6?mimeOptions():'<b>题型</b><div class="grid">'+englishTypes.map((x,i)=>btn(x,'english'+i,englishMode===i?'on':'')).join('')+'</div>'+(englishMode===0?'<p>每三题各有一个概念、一个短语和一句话。</p>':''))+'<b>每轮时长</b>'+row([60,90,120].map(x=>btn(x+' 秒','sec'+x,x===sec?'on':'')).join('')) )+lineup())
+}
+let sceneBag=[],scenePair,lastPair,limit=10,groups,chosen,deal
+const previousOrders=[]
+function randomizePlayers(){
+const key=order=>(g===2||timedTeams())?[order.slice(0,Math.floor(n/2)),order.slice(Math.floor(n/2))].map(t=>t.sort().join('|')).sort().join('/'):g===1?order.slice(0,Math.floor(n/2)).sort().join('|'):order.join('|')
+let order
+do{order=shuffle(players)}while(key(order)===previousOrders[g])
+players=order
+previousOrders[g]=key(players)
+}
+function start(){
+randomizePlayers()
+end=0
+screen='play';round=1;score=skip=hits=shots=0;idx=1
+if(g===5){sketch=shuffle([...new Set(words.concat(list('滑梯 仙人掌 小提琴 向日葵 飞碟 螃蟹 风筝 烤鸭 星星 蜗牛 城堡 帐篷 帆船 飞机 蘑菇 闪电 台灯 蛋挞 洗衣机 望远镜 蝴蝶 手套 足球 龙虾 蜡烛 鲸鱼 海盗 金鱼 树懒 马戏团')))]).slice(0,20);wins=[];starters=[0];return readCard()}
+if(g===3){
+if(!sceneBag.length){
+sceneBag=shuffle(scenePairs)
+if(sceneBag[0]===lastPair)sceneBag.push(sceneBag.shift())
+}
+scenePair=lastPair=sceneBag.shift()
+let [a,b]=shuffle([scenePair[0],scenePair[2]])
+deal=shuffle([null,null,a,a,...(n===6?[b,b]:[])]);groups=[];chosen=[];return pass()}
+if(g===2||timedTeams())return beginTeams()
+alive=Array.from({length:n},(_,i)=>i+1)
+let order=shuffle(alive)
+if(!g){stage=0;missions=shuffle(challenges).slice(0,3);[boss,killer]=order;target=order[2];move=randomMove();manual=false}
+else{
+let first=alive.slice(0,Math.floor(n/2)),second=alive.slice(first.length)
+askers=second;responders=first
+round=0;spy=askers[rand(askers.length)]
+answer=num?rand(100)+1:draw(words.concat(pairs.join('/').split('/')))
+}
+pass()
+}
+const total=()=>g===1?1+askers.length:n
+function pass(){
+let together=g===1&&idx===1
+let who=together?responders.map(seat).join('、'):seat(g===1?askers[idx-2]:idx)
+page(box('查看进度 '+idx+' / '+total()+'<hr>'+art(g)+big(together?'回答组一起看':'请交给 '+who)+(together?who+'<hr>提问组 · '+askers.map(seat).join('、')+'<br>请提问组移开视线':'其他人请移开视线'),'center')+go(together?'回答组已到齐，查看答案':'我是 '+who+'，查看卡片','peek'))
+}
+function peek(){
+let s=g===3?(deal[idx-1]?'你的场景<div class="big" style="font-size:clamp(23px,6.8vw,32px);line-height:1.5">'+deal[idx-1]+'</div>'+'选一首应景的歌，别直接说出场景。':big('你是白板')+'听听大家唱什么，选首歌融入其中。'):g===1?(idx===1?'回答组 · 答案是'+big(answer)+'一起记住答案，然后把手机交给提问组。':askers[idx-2]===spy?'提问组 · 你是卧底'+big(answer)+'用问题悄悄带队友猜中。':'提问组'+big('你是猜题人')+'自由提问，猜出答案！'):'<div style="min-height:245px">'+big(idx===boss?'老板':idx===killer?'杀手':'好人')+(idx===boss||idx===killer?'<b>互认动作</b><p>'+move+'</p><hr>'+(idx===boss?'首轮目标 · '+seat(target):'找到老板，留意目标'):'找出老板，别让杀手得手。')+'</div>'
+page(box(s,'center tint')+go(idx<total()?'藏好，传给下一位':'藏好，结束发牌','hide'))
+}
+function grid(action){return '<div class="grid">'+alive.map(i=>btn(seat(i),action+i)).join('')+'</div>'}
+const clock='<div class="clock" id="clock"></div>'
+function board(msg=''){
+screen='play'
+if(g===1){
+return page(box((num?'猜数字 · 1～100':'猜词')+big('还剩 '+(limit-round)+' 问')+(round===limit?'提问已用完，请说出最终答案。':'任意人都能提问，每问一次点一下。'),'center tint')+row((round?btn('撤销一问','prev'):'')+(round<limit?btn('已问一次 −1','forward','on'):''))+go('确认答对','solved')+btn('放弃并揭晓','giveup'))
+}
+page(box(clock+'已命中 '+hits+' / 2　剩余 '+(3-shots)+' 发'+(msg?'<hr><b>'+msg+'</b>':''),'center tint')+go('有人开枪！','shoot')+(stage<3?box('<small>全员合作 · '+(stage+1)+' / 3</small><h2>'+missions[stage][0]+'</h2><p>'+missions[stage][1]+'</p><hr><small>所有人都参与，出局后也可继续做任务。</small>'+btn('大家都完成了','complete')):box('三项任务已完成！请好人商量后再指认。','center')+btn('集体指认老板（仅一次）','accuse')))
+tick()
+}
+function confirmSeat(a,i){
+page(box(clock+big('指认 '+seat(i)+' 是老板？')+'指错则好人立即输','center')+go('确认','okguess'+i)+btn('选错了，返回','accuse'));tick()
+}
+function resolve(a,i){
+if(a==='guess')return finish(i===boss?'好人获胜':'老板和杀手获胜',seat(i)+(i===boss?' 就是老板！':' 不是老板'))
+if(a!=='fire'||shooter!==killer||i===killer||!alive.includes(i))return board()
+if(i===boss){shots++;return finish('好人获胜','真杀手 '+seat(killer)+' 打中了老板 '+seat(boss)+'，游戏结束')}
+shots++
+manual=target===i
+if(manual){hits++;alive=alive.filter(x=>x!==i)}
+if(hits===goal())return finish('老板和杀手获胜','已命中 '+hits+' 个目标')
+if(shots-hits>=2)return finish('好人获胜','已空两枪')
+left=Math.max(1,end-Date.now());end=0
+result='真枪 · '+seat(killer)+' → '+seat(i)+(manual?' 命中，已出局':' 未命中，无人出局')
+let pool=alive.filter(x=>x!==boss&&x!==killer&&x!==target)
+target=manual?null:pool[rand(pool.length)]
+turn=0
+page(box(big(result)+'还需命中 '+(goal()-hits)+' 人 · 剩 '+(goal()+1-shots)+' 枪<hr>计时已暂停。'+(manual?'每人私下选一位，只有老板的选择生效。':'系统已重抽目标，每人私下看卡。'),'center tint')+go('开始传手机','handover'))
+}
+function handover(){
+picked=null
+if(turn===alive.length)return page(box(big('第 '+(shots+1)+' 轮')+'目标已确定，请把手机放回桌上。','center')+go('继续计时','resume'))
+page(box('传手机 '+(turn+1)+' / '+alive.length+big('请交给 '+seat(alive[turn]))+'其他人请移开视线','center')+go('我是 '+seat(alive[turn])+'，查看卡片','private'))
+}
+function privateCard(){
+let me=alive[turn]
+let content=manual?'<b>选一位玩家</b><small>杀手已公开。仅老板的选择生效。</small><div class="grid">'+alive.filter(x=>x!==killer&&x!==me).map(x=>btn(seat(x),'choose'+x,picked===x?'on':'')).join('')+'</div>':'<div style="min-height:155px">本轮系统指定'+big(me===boss?'目标 '+seat(target):'请等待')+'记好信息后藏牌</div>'
+page(box(seat(me)+' 私密卡<hr>'+content,'center tint')+(manual&&!picked?'<button disabled style="opacity:.5">请选择玩家</button>':go('藏好，结束操作','covered')))
+}
+function matching(){
+let free=players.map((_,i)=>i).filter(i=>!groups.flat().includes(i))
+let recap=groups.map((xs,j)=>'<p>'+(j?'场景组 '+j:'白板')+' · '+xs.map(x=>players[x]).join('、')+'</p>').join('')
+if(free.length===2)return page(box(recap+'<p>场景组 '+groups.length+' · '+free.map(x=>players[x]).join('、')+'</p>','tint')+go('确认配对，揭晓结果','judge')+btn('返回修改','undo'))
+page(box((groups.length?'选出同一场景的两人':'选出两名白板')+'<hr>'+recap+'已选 '+chosen.length+' / 2','center tint')+'<div class="grid">'+free.map(i=>btn(players[i],'mate'+i,chosen.includes(i)?'on':'')).join('')+'</div>'+(chosen.length===2?go('确定这两人','pairup'):'')+(groups.length?btn('返回修改','undo'):''))
+}
+function songIdeas(t){
+if(!t)return ''
+let ideas=scenePair[t===scenePair[0]?1:3].split('、')
+if(n===4)ideas.push(scenePair[4])
+return '<small>还可以唱《'+ideas.join('》《')+'》</small>'
+}
+function judge(){
+screen='done'
+let last=players.map((_,i)=>i).filter(i=>!groups.flat().includes(i))
+let all=[...groups,last]
+let correct=all.every(([x,y],j)=>deal[x]===deal[y]&&(j?deal[x]!==null:deal[x]===null))
+page(box(big(correct?'配对成功！':'没能全部猜中')+'你们的选择<hr>'+all.map((xs,j)=>(j?'同组':'白板')+' · '+xs.map(x=>players[x]).join('、')).join('<br>'),'center tint')+box('<h2>真实身份</h2>'+[...new Set(deal)].map(t=>'<hr><b>'+players.filter((_,i)=>deal[i]===t).join('、')+'</b><p>'+(t||'白板')+'</p>'+songIdeas(t)).join('')+(n===6?'<hr><b>两边都能唱</b><p>《'+scenePair[4]+'》</p>':''))+go('下一轮','start')+btn('调整设置','setup'))
+}
+let teams,points,performers,songTurn
+const teamNames=['红队','蓝队']
+const teamStrip=()=>row('<b style="color:#a62d39">红队　'+points[0]+'</b><b>比分</b><b style="color:#164cb3">'+points[1]+'　蓝队</b>')
+function beginTeams(){
+const half=Math.floor(n/2)
+teams=[players.slice(0,half),players.slice(half)]
+points=[0,0];performers=[];songTurn=0
+const first=rand(2)
+for(let r=0;r<n-half;r++){
+for(let t of [first,1-first])performers.push({team:t,name:teams[t][r%teams[t].length]})
+}
+teamReady()
+}
+function teamReady(){
+let {team,name}=performers[songTurn]
+let timed=timedTeams(),verb=g===6?'比划':'描述'
+let mates=teams[team].filter(x=>x!==name)
+page(teamStrip()+box('第 '+(songTurn+1)+' / '+performers.length+(timed?' 轮 · ':' 题 · ')+teamNames[team]+(timed?' '+verb:' 唱')+big('请交给 '+name)+(timed?'猜词 · ':'猜歌 · ')+mates.join('、'),'center tint')+(timed?go('开始'+verb+' · '+sec+' 秒','timer'):go('我是 '+name+'，抽歌','sing'))+box(teams.map((t,i)=>'<b style="color:'+(i?'#164cb3':'#a62d39')+'">'+teamNames[i]+'</b>　'+t.join('、')).join('<hr>')+(timed?'<hr>'+verb+'顺序<br>':'<hr>演唱顺序<br>')+performers.map((p,i)=>i===songTurn?'<b>【'+p.name+'】</b>':p.name).join(' → ')))
+}
+function teamSong(){
+let {team,name}=performers[songTurn]
+let a=draw(songs),b=draw(songs)
+if(a===b)b=draw(songs)
+page(teamStrip()+box('仅 '+name+' 看题 · 不限时<hr>A · 唱这首的词'+big(a)+'<hr>B · 用这首的调'+big(b),'center tint')+go(teamNames[team]+' 猜中两首 ＋1','songWin')+row(btn('换一组歌','sing')+btn('本题放弃','songPass')))
+}
+function teamResult(win){
+let {team,name}=performers[songTurn]
+points[team]+=Number(win)
+songTurn++
+let done=songTurn===performers.length
+let title=points[0]===points[1]?'平局！':teamNames[Number(points[1]>points[0])]+'获胜！'
+if(done)screen='done'
+const summary=teamNames[team]+' · '+name+' ＋'+Number(win)+' 分'+(timedTeams()?'，跳过 '+skip+' 题':'')
+page(box(summary+big(done?title:'第 '+songTurn+(timedTeams()?' 轮':' 题')+'结束')+teamStrip(),'tint center')+(done?go('重新分队再来一局','start')+btn('调整设置','setup'):go('下一位 · '+teamNames[performers[songTurn].team]+' '+performers[songTurn].name,'nextSinger'))+btn('回大厅','home'))
+}
+let englishMode=0,englishBag=[]
+const englishTypes=['混合挑战','抽象概念','生活短语','整句话','简单词']
+const englishBanks=[null,
+list('松弛感 边界感 胜负欲 仪式感 求生欲 反差萌 情绪价值 幸存者偏差 沉没成本 选择困难 代入感 安全感 内耗 侥幸心理 报复性熬夜 打工人的尊严 迟来的叛逆 三分钟热度 社交电量 信息差 认知失调 精神内耗 完美主义 从众心理 幸福的烦恼 未知的恐惧 记忆滤镜 无效社交 旁观者效应 自我感动'),
+list('凌晨两点的人生规划 假装听懂的礼貌微笑 上班摸鱼被老板抓包 在电梯里偶遇前任 洗澡时的演唱会 已读不回的艺术 减肥前的最后一顿 放假第一天的生物钟 发完消息立刻撤回 用沉默表达强烈不满 朋友圈里的精致生活 把客套话当成了邀请 一到周日就开始焦虑 和导航吵架的司机 过年被亲戚围着催婚 群聊里突然的冷场 聚会结束后的空虚 越解释越像在撒谎 闹钟响之前的一分钟 只在健身房拍照的人 深夜偷偷点的炸鸡 迟到路上的极限狂奔 和陌生人同时让路 在镜子前练习吵架 给不熟的人点赞三年前的照片 抢红包时突然变快的网速 为了凑满减多花一百块 假装不在意的暗恋 大扫除时翻出的旧情书 开会时突然被点名'),
+list('我不是迟到，我是在压轴出场。 我想静静，但别问我静静是谁。 我再睡五分钟，你记得叫我。 我以为今天是周五。 这顿我请，下次你付。 我没生气，你自己想想错在哪。 明天开始减肥，今天先吃个够。 刚才那句话当我没说。 你先走，我马上就到。 我一打开冰箱就忘了要拿什么。 我已经在路上了，其实还没出门。 我不是不想回消息，我在想怎么回。 你说得对，但我不打算改。 别人家的猫怎么都这么听话？ 我花了两个小时挑了一部不想看的电影。 我刚躺下，就有人按门铃。 我以为你在跟我打招呼。 谁把我的周末调成了两倍速？ 我明明只想买一瓶水。 你再讲一遍，我刚才在假装听懂。 这件事我能笑到明年。 我把吐槽老板的话发进了工作群。 我一说要走，大家就开始点甜品。 我只是闭上眼睛，怎么就天亮了？ 我想辞职，但我的猫不同意。 我不饿，尝一口你的就好。 你们先聊，我去找个地方充电。 为什么每次洗完车都会下雨？ 我在梦里已经上完一天班了。 今天的运动量全靠找手机。'),words]
+function englishCard(){
+if(!englishMode&&!englishBag.length)englishBag=shuffle([1,2,3])
+const type=englishMode||englishBag.pop(),prompt=draw(englishBanks[type])
+return '<small>'+englishTypes[type]+'</small><div class="big" style="text-wrap:balance;line-height:1.45;font-size:'+(prompt.length>14?'clamp(22px,6.8vw,32px)':prompt.length>7?'clamp(25px,7.8vw,36px)':'clamp(30px,9vw,46px)')+'">'+prompt+'</div>'
+}
+function next(){
+task=g===6?mimeCard():englishCard()
+page(row(clock+'<b>答对 '+score+'　跳过 '+skip+'</b>')+box(teamNames[performers[songTurn].team]+' · 仅 '+performers[songTurn].name+' 看屏幕<hr>'+task,'center tint')+row(btn('跳过','skip')+go('答对 ＋1','yes'))+btn('提前结算','stop'));tick()
+}
+function tick(){if(!end)return;let s=Math.max(0,Math.ceil((end-Date.now())/1000)),el=document.querySelector('#clock');if(el)el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(!s)finish(g?'时间到':'好人获胜',g?'':'时间到，任务未完成')}
+function finish(title,why=''){
+end=0;if(timedTeams())return teamResult(score);screen='done'
+let s=!g?'老板 '+seat(boss)+'　杀手 '+seat(killer)+'<hr>共开 '+shots+' 枪'+'<p>命中 '+hits+' 个</p>':g===1?'答案是 <b>'+answer+'</b><hr>提问组的卧底是 <b>'+seat(spy)+'</b><p>共提问 '+round+' 次</p>':big(score+' 分')+'答对 '+score+' 题，跳过 '+skip+' 题'
+page(box(art(g)+big(title)+why+'<hr>'+s,'center tint')+(g===1?go('随机重新分组，下一轮','start'):go('再来一局','start'))+btn('调整设置','setup')+btn('回大厅','home'))
+}
+let pace=3,sketch,wins,starters,attempt,phase,until=0,paused=false,shown=false,speechId=0,utter
+function quiet(){
+until=0
+speechId++
+if(utter){try{window.speechSynthesis.cancel()}catch(e){}utter=null}
+}
+function sayWord(t){
+let token=speechId,began=false
+function failed(){
+if(token!==speechId)return
+quiet()
+let el=document.getElementById('voice')
+if(el)el.textContent='语音不可用，请换系统浏览器或手动看词。'
+if(phase==='paint'&&g===5){until=0;paused=true;shown=true;paint();document.getElementById('voice').textContent='未检测到朗读。可看词作画，点「下一个词」切换。'}
+}
+try{
+let synth=window.speechSynthesis
+if(!synth||!window.SpeechSynthesisUtterance)return failed()
+utter=new SpeechSynthesisUtterance(t);utter.lang='zh-CN';utter.rate=.92
+let voices=synth.getVoices()
+let voice=voices.find(v=>/^zh[-_]CN/i.test(v.lang))||voices.find(v=>/^zh[-_]Hans/i.test(v.lang))
+if(voices.length&&!voice&&!voices.some(v=>/^zh/i.test(v.lang)))return failed()
+if(voice)utter.voice=voice
+utter.onstart=()=>{began=true;if(token===speechId&&phase==='paint'&&pace)until=Date.now()+pace*1000}
+utter.onerror=failed
+setTimeout(()=>{if(!began&&token===speechId)failed()},3000)
+synth.speak(utter)
+}catch(e){failed()}
+}
+function readCard(){
+quiet();phase='paint';paused=false;shown=false
+until=0
+paint();sayWord(sketch[idx-1])
+}
+function paint(){
+page(box('听词作画 · '+idx+' / 20'+big(shown?sketch[idx-1]:'第 '+idx+' 格')+'<div class="clock" id="remain">'+(paused?'已暂停':pace?(until?Math.ceil(Math.max(0,until-Date.now())/1000):pace)+' 秒':'手动切换')+'</div><hr><small id="voice">没听清可重听，也可以直接看词。</small>','center tint')+row(btn('重听','repeatWord')+btn(shown?'隐藏词语':'查看词语','seeWord'))+(pace?btn(paused?'继续朗读':'暂停','pauseDraw'):'')+go(idx===20?'完成作画':'下一个词','nextWord'))
+}
+function advance(){
+quiet()
+if(idx<20){idx++;return readCard()}
+phase='ready'
+page(box(big('画好了吗？')+'准备好自己的 20 格画纸，从第 1 格开始，按顺序接着答。<hr>'+players.join(' → ')+'','center tint')+go('开始轮流作答','race')+btn('重听最后一个词','repeatWord'))
+}
+function race(){
+phase='race';idx=wins.length+1;attempt=0
+if(idx===21){
+screen='done'
+let ranks=players.map((name,i)=>({name,v:wins.filter(x=>x===i).length})).sort((a,b)=>b.v-a.v)
+page(box(big('作答成绩')+ranks.map(x=>row('<b>'+x.name+'</b><b>'+x.v+' 分</b>')).join(''),'tint')+go('再画 20 个词','start')+btn('修改最后一题得分','fixWord')+btn('回大厅','home')+box('<h2>20 题回顾</h2>'+sketch.map((w,i)=>row('<span>'+(i+1)+' · '+w+'</span><b>'+(players[wins[i]]||'无人答对')+'</b>')).join('')))
+return
+}
+turnCard()
+}
+function currentPlayer(){return (starters[idx-1]+attempt)%n}
+function turnCard(){
+let p=currentPlayer()
+page(box('第 '+idx+' 格 / 20 · 第 '+(attempt+1)+' 人作答'+big('轮到 '+players[p])+'看自己的第 '+idx+' 格，猜原词。<hr>'+(attempt===n-1?'本题最后一次机会':'下一位 · '+players[(p+1)%n]),'center tint')+go('答对了 ＋1','drawRight')+btn('答错 / 不知道','drawWrong')+(attempt?btn('撤销换人','backPlayer'):'')+box('<b>不确定答案？</b><small>输入原词核对，答错自动换人。</small><input id="guessWord" autocomplete="off" maxlength="24" placeholder="输入猜到的词" style="width:100%;padding:12px;font-size:16px;border:2px solid;border-radius:10px;margin:8px 0"><button data-do="checkWord">核对并判分</button>'))
+}
+function recordWord(winner){
+wins.push(winner)
+starters.push((currentPlayer()+1)%n)
+revealWord()
+}
+function revealWord(){
+phase='score'
+let p=wins[idx-1]
+page(box('第 '+idx+' 格 · 正确答案'+big(sketch[idx-1])+(p===9?'无人答对，本题不计分':players[p]+' ＋1 分'),'center tint')+go(idx===20?'查看最终成绩':'下一格 · '+players[starters[idx]]+' 先答','race')+btn('修改本题得分','fixWord'))
+}
+function showWord(){
+page(box('第 '+idx+' 格 · '+sketch[idx-1]+'<hr>选择本题答对的人','center tint')+'<div class="grid">'+players.map((x,i)=>btn(x,'award'+i)).join('')+'</div>'+btn('无人答对','award9'))
+}
+setInterval(()=>{
+if(g!==5||phase!=='paint'||!until)return
+if(Date.now()>=until)return advance()
+let el=document.getElementById('remain')
+if(el)el.textContent=Math.ceil((until-Date.now())/1000)+' 秒'
+},150)
+function act(a){
+let i=Number(a.match(/\d+$/)?.[0])
+if(a==='random'||a.startsWith('pick')){g=a==='random'?rand(names.length):i;return setup()}
+if(a==='exit'){phase='';return home()}
+if(a.startsWith('pace')){pace=i;quiet();return setup()}
+if(a==='试听'){quiet();return sayWord('准备好纸笔，我们来玩我画我猜。')}
+if(a==='seeWord'){shown=!shown;return paint()}
+if(a==='pauseDraw'){if(paused)return readCard();paused=true;quiet();return paint()}
+if(a==='repeatWord')return readCard()
+if(a==='nextWord')return advance()
+if(a==='race')return race()
+if(a==='backPlayer'){attempt=Math.max(0,attempt-1);return turnCard()}
+if(a==='checkWord'){
+let input=document.getElementById('guessWord'),v=input.value.trim()
+if(!v){input.focus();return}
+a=v===sketch[idx-1]?'drawRight':'drawWrong'
+}
+if(a==='drawRight')return recordWord(currentPlayer())
+if(a==='drawWrong'){if(attempt===n-1)return recordWord(9);attempt++;return turnCard()}
+if(a==='fixWord'){screen='play';idx=wins.length;return showWord()}
+if(a.startsWith('award')){wins[idx-1]=i;starters[idx]=i===9?starters[idx-1]:(i+1)%n;return revealWord()}
+if(a.startsWith('limit')){limit=i;return setup()}
+if(a==='match')return matching()
+if(a.startsWith('mate')){
+if(chosen.includes(i))chosen=chosen.filter(x=>x!==i)
+else if(chosen.length<2)chosen.push(i)
+return matching()
+}
+if(a==='pairup'){groups.push(chosen);chosen=[];return matching()}
+if(a==='undo'){chosen=groups.pop();return matching()}
+if(a==='judge')return judge()
+if(a==='more'||a==='less'){
+let size=Math.min(6,Math.max(minimum(),n+(a==='more'?1:-1)*(g===3?2:1)))
+let y=window.scrollY;if(n!==size){n=size;players=n===6?roster.slice():[]}
+setup();window.scrollTo(0,y);return
+}
+if(a.startsWith('person')){
+let name=roster[i]
+if(players.includes(name))players=players.filter(x=>x!==name)
+else if(players.length<n)players.push(name)
+else return
+let y=window.scrollY;setup();window.scrollTo(0,y);return
+}
+if(a==='start'&&players.length!==n)return
+if(a==='word'||a==='num'){num=a==='num';return setup()}
+if(a.startsWith('mime')){mimeMode=i;setup();document.querySelector("details").scrollIntoView({block:"center"});return}
+if(a.startsWith('english')){englishMode=i;englishBag=[];for(let bank of englishBanks.slice(1,4))delete deck[bank[0]];let y=window.scrollY;setup();window.scrollTo(0,y);return}
+if(a.startsWith('sec')){sec=i;return setup()}
+if(a==='hide'){if(++idx<=total())return pass();if(g===3)return page(box(big('开唱吧！')+'随机演唱顺序<br>'+players.join(' → ')+'<hr>轮流清唱，别说出场景。唱完一起讨论谁是白板、谁拿到了相同场景。','center tint')+go('唱完了，开始配对','match'));if(g)return board();return page(box('全员看完牌后，把手机放在桌上。<hr>边做任务边接头，开枪时大家一起核对名字。<hr>首个任务 · '+missions[0][0]+'<p>'+missions[0][1]+'</p>')+go('开始 5 分钟倒计时','begin'))}
+if(a==='handover')return handover()
+if(a==='private')return privateCard()
+if(a.startsWith('choose')){picked=i;return privateCard()}
+if(a==='covered'){
+if(manual&&alive[turn]===boss)target=picked
+turn++;return handover()
+}
+if(a==='resume'){end=Date.now()+left;return board('第 '+(shots+1)+' 轮 · 请继续游戏')}
+if(a==='begin'){end=Date.now()+300000;return board()}
+if(a==='prev'||a==='forward'){round=Math.min(limit,Math.max(0,round+(a==='prev'?-1:1)));return board()}
+
+if(a==='solved')return finish('猜对啦！')
+if(a==='giveup')return finish('本轮未猜中')
+if(a==='complete'){stage++;return board()}
+if(a==='shoot'){page(box(clock+'谁喊了「走你」？请本人选名字。','center tint')+grid('actor')+btn('返回','board'));return tick()}
+if(a.startsWith('actor')){
+shooter=i;page(box(clock+seat(i)+' 向谁开枪？','center tint')+'<div class="grid">'+alive.filter(x=>x!==i).map(x=>btn(seat(x),'aim'+x)).join('')+'</div>'+btn('重选开枪人','shoot'));return tick()
+}
+if(a.startsWith('aim')){
+victim=i
+page(box(clock+big(seat(shooter)+' 向 '+seat(victim)+' 开枪')+'请大家核对开枪人和目标','center tint')+go('确认开枪','verify')+btn('重新选择','shoot')+btn('取消','board'));return tick()
+}
+if(a==='verify'){
+if(shooter!==killer)return board('假枪！'+seat(shooter)+' 不是真杀手。本枪无效，没人出局，不扣子弹。')
+return resolve('fire',victim)
+}
+if(a==='accuse'&&stage===3){page(box(clock+'全体好人商量后，选出老板','center tint')+grid('guess')+btn('返回','board'));return tick()}
+if(a.startsWith('okguess')&&stage===3)return resolve('guess',i)
+if(a.startsWith('guess')&&stage===3)return confirmSeat('guess',i)
+if(a==='sing')return teamSong()
+if(a==='songWin'||a==='songPass')return teamResult(a==='songWin')
+if(a==='nextSinger')return teamReady()
+if(a==='timer'){englishBag=[];score=skip=0;end=Date.now()+sec*1000;return next()}
+if(a==='yes'||a==='skip'){a==='yes'?score++:skip++;return next()}
+if(a==='stop')return finish('本轮结束')
+;({home,start,setup,peek,board})[a]()
+}
+app.onclick=e=>{let b=e.target.closest('button');if(!b)return;if(['exit','home','stop'].includes(b.dataset.do)){locked=0;return act(b.dataset.do)}if(Date.now()<locked)return;if(end&&Date.now()>=end)return tick();let a=b.dataset.do;if(['peek','hide','yes','skip','start','private','covered','handover','verify','timer','another','drawRight','drawWrong','checkWord','race','sing','songWin','songPass','nextSinger'].includes(a))locked=Date.now()+320;act(a)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(g===5&&phase==='paint'&&screen==='play'){quiet();paused=true;shown=false;paint()}else if(app.querySelector('[data-do=hide]'))pass();else if(app.querySelector('[data-do=covered],[data-do^=choose]'))handover()}tick()})
+setInterval(tick,200);home()
+</script></html>
